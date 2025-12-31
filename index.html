@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Football Manageriale (Web MVP)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚽</div>
+      <div>
+        <div class="title">Football Manageriale</div>
+        <div class="subtitle">MVP browser · stile “old-school”</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnNew">Nuova Carriera</button>
+      <button id="btnSave">Salva</button>
+      <button id="btnReset">Reset Salvataggio</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">Carriera</div>
+        <div class="kv">
+          <div>Squadra</div><div id="uiTeamName" class="strong">—</div>
+          <div>Stagione</div><div id="uiSeason" class="strong">—</div>
+          <div>Giornata</div><div id="uiMatchday" class="strong">—</div>
+          <div>Budget</div><div id="uiBudget" class="strong">—</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="navbtn active" data-tab="tab-dashboard">Dashboard</button>
+        <button class="navbtn" data-tab="tab-squadra">Squadra</button>
+        <button class="navbtn" data-tab="tab-calendario">Calendario</button>
+        <button class="navbtn" data-tab="tab-mercato">Mercato</button>
+        <button class="navbtn" data-tab="tab-finanze">Finanze</button>
+      </nav>
+
+      <div class="card">
+        <div class="card-title">Azioni</div>
+        <button id="btnSimDay" class="primary">Simula Giornata</button>
+        <button id="btnSimWeek">Simula 4 Giornate</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section id="tab-dashboard" class="tab active">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Ultimi Risultati</div>
+            <div id="uiLastResults" class="list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Classifica</div>
+            <div id="uiTable"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Prossima Partita</div>
+          <div id="uiNextMatch" class="bigline">—</div>
+          <div id="uiHint" class="muted"></div>
+        </div>
+      </section>
+
+      <section id="tab-squadra" class="tab">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Rosa</div>
+            <div id="uiRoster"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Tattica</div>
+
+            <div class="formrow">
+              <label>Modulo</label>
+              <select id="uiFormation">
+                <option value="4-4-2">4-4-2</option>
+                <option value="4-3-3">4-3-3</option>
+                <option value="3-5-2">3-5-2</option>
+                <option value="4-2-3-1">4-2-3-1</option>
+              </select>
+            </div>
+
+            <div class="formrow">
+              <label>Stile</label>
+              <select id="uiStyle">
+                <option value="balanced">Bilanciato</option>
+                <option value="possession">Possesso</option>
+                <option value="counter">Contropiede</option>
+                <option value="direct">Gioco Diretto</option>
+              </select>
+            </div>
+
+            <div class="formrow">
+              <label>Pressing</label>
+              <input id="uiPressing" type="range" min="0" max="100" step="5" />
+              <span id="uiPressingVal" class="pill">—</span>
+            </div>
+
+            <div class="formrow">
+              <label>Ritmo</label>
+              <input id="uiTempo" type="range" min="0" max="100" step="5" />
+              <span id="uiTempoVal" class="pill">—</span>
+            </div>
+
+            <div class="formrow">
+              <label>Ampiezza</label>
+              <input id="uiWidth" type="range" min="0" max="100" step="5" />
+              <span id="uiWidthVal" class="pill">—</span>
+            </div>
+
+            <div class="hr"></div>
+            <div class="muted">
+              Suggerimento: pressing alto = più recuperi ma più stanchezza.
+              Possesso = più controllo, contropiede = più pericolosità se sei più debole.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-calendario" class="tab">
+        <div class="card">
+          <div class="card-title">Calendario e Risultati</div>
+          <div id="uiSchedule"></div>
+        </div>
+      </section>
+
+      <section id="tab-mercato" class="tab">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Lista Trasferimenti</div>
+            <div id="uiMarketList"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Trattativa</div>
+            <div id="uiDealBox" class="muted">Seleziona un giocatore dalla lista.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-finanze" class="tab">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Bilancio</div>
+            <div id="uiFinance"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Storico</div>
+            <div id="uiFinanceLog" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">
+        Salvataggio locale (localStorage). Puoi pubblicare questi file su un hosting statico.
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
